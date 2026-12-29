@@ -1,5 +1,7 @@
 # CargoTwin AI — IoT digital twin for cargo monitoring
 
+[![CI](https://github.com/Bulatovv8/cargotwin-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Bulatovv8/cargotwin-ai/actions/workflows/ci.yml) [![Live monitor](https://img.shields.io/badge/demo-live%20monitor-2ea44f)](https://bulatovv8.github.io/cargotwin-ai/monitor/)
+
 University project (Astana IT University): a simulated IoT device (Wokwi) streams cargo sensor data into Node-RED, a detector flags anomalies, and a web monitor shows the live state. Reports and diagrams are in `reports/` and `diagrams/`.
 
 Live simulation: https://wokwi.com/projects/483083792270899201
