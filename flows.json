@@ -1,0 +1,366 @@
+[
+  {
+    "id": "tab1",
+    "type": "tab",
+    "label": "CargoTwin AI",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "broker",
+    "type": "mqtt-broker",
+    "name": "HiveMQ public demo",
+    "broker": "broker.hivemq.com",
+    "port": "1883",
+    "clientid": "",
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true
+  },
+  {
+    "id": "in",
+    "type": "mqtt in",
+    "z": "tab1",
+    "name": "Telemetry",
+    "x": 120,
+    "y": 80,
+    "topic": "aitu/st2404/cargotwin/artur-20261211-8e41/telemetry",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "wires": [
+      [
+        "detect"
+      ]
+    ]
+  },
+  {
+    "id": "detect",
+    "type": "function",
+    "z": "tab1",
+    "name": "Adaptive detector",
+    "x": 390,
+    "y": 120,
+    "func": "const d=msg.payload;\nif(!d || !['outer_g','inner_g','temperature','humidity'].every(k=>typeof d[k]==='number' && Number.isFinite(d[k])) || d.outer_g<1 || d.outer_g>16 || d.inner_g<0 || d.inner_g>16 || d.temperature < -40 || d.temperature > 80 || d.humidity<0 || d.humidity>100 || typeof d.opened!=='boolean') return null;\nlet b=context.get('baseline')||{mean:0.2,n:0};\nconst ratio=d.inner_g/d.outer_g; const attenuation=100*(1-ratio); const reasons=[];\nif(d.inner_g>3) reasons.push('High cargo acceleration');\nif(d.outer_g>=2 && ratio>0.5) reasons.push('Low attenuation');\nif(d.temperature>30 || d.temperature<10) reasons.push('Temperature outside demo range');\nif(d.humidity>75) reasons.push('High humidity');\nif(d.opened) reasons.push('Opening detected');\nif(b.n>=5 && d.outer_g>=2 && ratio>b.mean+0.2) reasons.push('Adaptive deviation');\nif(!reasons.length && d.outer_g>=2){b.mean=0.9*b.mean+0.1*ratio;b.n++;context.set('baseline',b);}\nconst rec={...d,attenuation_pct:Math.round(attenuation*10)/10,baseline_ratio:b.mean,baseline_samples:b.n,alarm:reasons.length>0,reasons,action:reasons.length?'Inspect cargo / verify conditions before continuing':'Continue monitoring',received_at:new Date().toISOString()};\nreturn [{payload:rec},{payload:rec.alarm?'1':'0'},{payload:JSON.stringify(rec)+'\\n'}];\n",
+    "outputs": 3,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "debug",
+        "store",
+        "public-analysis"
+      ],
+      [
+        "out"
+      ],
+      [
+        "log"
+      ]
+    ]
+  },
+  {
+    "id": "debug",
+    "type": "debug",
+    "z": "tab1",
+    "name": "Analysis / verification",
+    "x": 680,
+    "y": 60,
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "wires": []
+  },
+  {
+    "id": "out",
+    "type": "mqtt out",
+    "z": "tab1",
+    "name": "Alarm command",
+    "x": 680,
+    "y": 120,
+    "topic": "aitu/st2404/cargotwin/artur-20261211-8e41/command",
+    "qos": "0",
+    "retain": "false",
+    "broker": "broker",
+    "wires": []
+  },
+  {
+    "id": "log",
+    "type": "file",
+    "z": "tab1",
+    "name": "JSONL event log",
+    "x": 680,
+    "y": 180,
+    "filename": "cargotwin-events.jsonl",
+    "filenameType": "str",
+    "appendNewline": false,
+    "createDir": false,
+    "overwriteFile": "false",
+    "encoding": "none",
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "store",
+    "type": "function",
+    "z": "tab1",
+    "name": "Store latest",
+    "x": 670,
+    "y": 240,
+    "func": "flow.set('latest',msg.payload);return msg;",
+    "outputs": 1,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "http",
+    "type": "http in",
+    "z": "tab1",
+    "name": "Dashboard",
+    "x": 120,
+    "y": 450,
+    "url": "/cargotwin",
+    "method": "get",
+    "upload": false,
+    "wires": [
+      [
+        "page"
+      ]
+    ]
+  },
+  {
+    "id": "page",
+    "type": "template",
+    "z": "tab1",
+    "name": "Live dashboard",
+    "x": 360,
+    "y": 450,
+    "field": "payload",
+    "fieldType": "msg",
+    "format": "handlebars",
+    "syntax": "mustache",
+    "template": "<!doctype html><html><meta charset=\"utf-8\"><title>CargoTwin AI</title><body style=\"font:18px system-ui;background:#edf4f6;color:#18364a;margin:40px\"><h1>CargoTwin AI | Operator dashboard</h1><h2 id=\"status\">Waiting for telemetry</h2><pre id=\"data\" style=\"white-space:pre-wrap;background:white;padding:24px\"></pre><script>async function update(){try{let r=await fetch('/cargotwin/data');let d=await r.json();const age=Date.now()-Date.parse(d.received_at||'');document.getElementById('status').textContent=d.alarm===undefined?'Waiting for telemetry':!Number.isFinite(age)||age>15000?'STALE - no fresh telemetry':d.alarm?'ANOMALY':'NORMAL';document.getElementById('data').textContent=JSON.stringify(d,null,2)}catch(e){document.getElementById('status').textContent='Connection error'}}update();setInterval(update,1000)</script></body></html>",
+    "output": "str",
+    "wires": [
+      [
+        "response"
+      ]
+    ]
+  },
+  {
+    "id": "api",
+    "type": "http in",
+    "z": "tab1",
+    "name": "Latest JSON",
+    "x": 120,
+    "y": 510,
+    "url": "/cargotwin/data",
+    "method": "get",
+    "upload": false,
+    "wires": [
+      [
+        "get"
+      ]
+    ]
+  },
+  {
+    "id": "get",
+    "type": "function",
+    "z": "tab1",
+    "name": "Read latest",
+    "x": 360,
+    "y": 510,
+    "func": "msg.payload=flow.get('latest')||{};return msg;",
+    "outputs": 1,
+    "wires": [
+      [
+        "response"
+      ]
+    ]
+  },
+  {
+    "id": "response",
+    "type": "http response",
+    "z": "tab1",
+    "name": "HTTP response",
+    "x": 680,
+    "y": 480,
+    "statusCode": "",
+    "headers": {},
+    "wires": []
+  },
+  {
+    "id": "test0",
+    "type": "inject",
+    "z": "tab1",
+    "name": "Normal",
+    "x": 130,
+    "y": 140,
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"outer_g\":2,\"inner_g\":0.4,\"temperature\":23,\"humidity\":45,\"opened\":false,\"source\":\"node_red_manual_test\"}",
+    "payloadType": "json",
+    "wires": [
+      [
+        "detect"
+      ]
+    ]
+  },
+  {
+    "id": "test1",
+    "type": "inject",
+    "z": "tab1",
+    "name": "Impact",
+    "x": 130,
+    "y": 180,
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"outer_g\":12,\"inner_g\":9,\"temperature\":23,\"humidity\":45,\"opened\":false,\"source\":\"node_red_manual_test\"}",
+    "payloadType": "json",
+    "wires": [
+      [
+        "detect"
+      ]
+    ]
+  },
+  {
+    "id": "test2",
+    "type": "inject",
+    "z": "tab1",
+    "name": "Heat",
+    "x": 130,
+    "y": 220,
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"outer_g\":2,\"inner_g\":0.4,\"temperature\":38,\"humidity\":45,\"opened\":false,\"source\":\"node_red_manual_test\"}",
+    "payloadType": "json",
+    "wires": [
+      [
+        "detect"
+      ]
+    ]
+  },
+  {
+    "id": "test3",
+    "type": "inject",
+    "z": "tab1",
+    "name": "Opening",
+    "x": 130,
+    "y": 260,
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"outer_g\":2,\"inner_g\":0.4,\"temperature\":23,\"humidity\":45,\"opened\":true,\"source\":\"node_red_manual_test\"}",
+    "payloadType": "json",
+    "wires": [
+      [
+        "detect"
+      ]
+    ]
+  },
+  {
+    "id": "test4",
+    "type": "inject",
+    "z": "tab1",
+    "name": "Humidity",
+    "x": 130,
+    "y": 300,
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"outer_g\":2,\"inner_g\":0.4,\"temperature\":23,\"humidity\":90,\"opened\":false,\"source\":\"node_red_manual_test\"}",
+    "payloadType": "json",
+    "wires": [
+      [
+        "detect"
+      ]
+    ]
+  },
+  {
+    "id": "test5",
+    "type": "inject",
+    "z": "tab1",
+    "name": "Adaptive deviation",
+    "x": 130,
+    "y": 340,
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"outer_g\":2,\"inner_g\":0.9,\"temperature\":23,\"humidity\":45,\"opened\":false,\"source\":\"node_red_manual_test\"}",
+    "payloadType": "json",
+    "wires": [
+      [
+        "detect"
+      ]
+    ]
+  },
+  {
+    "id": "public-analysis",
+    "type": "mqtt out",
+    "z": "tab1",
+    "name": "Public analysis stream",
+    "x": 980,
+    "y": 280,
+    "topic": "aitu/st2404/cargotwin/artur-20261211-8e41/analysis",
+    "qos": "0",
+    "retain": "false",
+    "broker": "broker",
+    "wires": []
+  }
+]

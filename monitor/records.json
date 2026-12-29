@@ -1,0 +1,123 @@
+[
+  {
+    "seq": 1,
+    "outer_g": 2.010989011,
+    "inner_g": 0.406349206,
+    "temperature": 23,
+    "humidity": 45,
+    "opened": false,
+    "source": "simulated_acceleration",
+    "attenuation_pct": 79.8,
+    "baseline_ratio": 0.20020643592666557,
+    "baseline_samples": 1,
+    "alarm": false,
+    "reasons": [],
+    "action": "Continue monitoring",
+    "received_at": "2026-12-11T04:46:55.815Z"
+  },
+  {
+    "seq": 5,
+    "outer_g": 2.010989011,
+    "inner_g": 0.406349206,
+    "temperature": 38,
+    "humidity": 45,
+    "opened": false,
+    "source": "simulated_acceleration",
+    "attenuation_pct": 79.8,
+    "baseline_ratio": 0.20070993315180283,
+    "baseline_samples": 4,
+    "alarm": true,
+    "reasons": [
+      "Temperature outside demo range"
+    ],
+    "action": "Inspect cargo / verify conditions before continuing",
+    "received_at": "2026-12-11T04:47:59.943Z"
+  },
+  {
+    "seq": 17,
+    "outer_g": 2.010989011,
+    "inner_g": 0.906471306,
+    "temperature": 23,
+    "humidity": 45,
+    "opened": false,
+    "source": "simulated_acceleration",
+    "attenuation_pct": 54.9,
+    "baseline_ratio": 0.20183847916249378,
+    "baseline_samples": 21,
+    "alarm": true,
+    "reasons": [
+      "Adaptive deviation"
+    ],
+    "action": "Inspect cargo / verify conditions before continuing",
+    "received_at": "2026-12-11T04:54:12.824Z"
+  },
+  {
+    "seq": 1,
+    "outer_g": 11.98168498,
+    "inner_g": 8.994383394,
+    "temperature": 23,
+    "humidity": 45,
+    "opened": false,
+    "source": "simulated_acceleration",
+    "attenuation_pct": 24.9,
+    "baseline_ratio": 0.20183847916249378,
+    "baseline_samples": 21,
+    "alarm": true,
+    "reasons": [
+      "High cargo acceleration",
+      "Low attenuation",
+      "Adaptive deviation"
+    ],
+    "action": "Inspect cargo / verify conditions before continuing",
+    "received_at": "2026-12-11T05:05:04.906Z"
+  },
+  {
+    "outer_g": 2,
+    "inner_g": 0.4,
+    "temperature": 23,
+    "humidity": 45,
+    "opened": true,
+    "source": "node_red_manual_test",
+    "attenuation_pct": 80,
+    "baseline_ratio": 0.20205660325806563,
+    "baseline_samples": 53,
+    "alarm": true,
+    "reasons": [
+      "Opening detected"
+    ],
+    "action": "Inspect cargo / verify conditions before continuing",
+    "received_at": "2026-12-11T05:17:15.075Z"
+  },
+  {
+    "outer_g": 2,
+    "inner_g": 0.4,
+    "temperature": 23,
+    "humidity": 90,
+    "opened": false,
+    "source": "node_red_manual_test",
+    "attenuation_pct": 80,
+    "baseline_ratio": 0.20205660325806563,
+    "baseline_samples": 53,
+    "alarm": true,
+    "reasons": [
+      "High humidity"
+    ],
+    "action": "Inspect cargo / verify conditions before continuing",
+    "received_at": "2026-12-11T05:17:15.386Z"
+  },
+  {
+    "outer_g": 2,
+    "inner_g": 0.4,
+    "temperature": 23,
+    "humidity": 45,
+    "opened": false,
+    "source": "node_red_manual_test",
+    "attenuation_pct": 80,
+    "baseline_ratio": 0.20185094293225908,
+    "baseline_samples": 54,
+    "alarm": false,
+    "reasons": [],
+    "action": "Continue monitoring",
+    "received_at": "2026-12-11T05:17:15.697Z"
+  }
+]

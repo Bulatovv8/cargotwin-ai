@@ -1,0 +1,178 @@
+{
+  "detector.js": {
+    "bytes": 1299,
+    "sha256": "62e392f0a5a50dda5623b528e2408f29d0d77a0e58f133bb235019385336535c"
+  },
+  "flows.json": {
+    "bytes": 9276,
+    "sha256": "c4d9f99a5bf751004bafcf742b30cba228432e11c1195ce21357858fe5724f90"
+  },
+  "launch-node-red.js": {
+    "bytes": 1200,
+    "sha256": "d15a0eca7e9baad2b3161aca389648cc7e9b0796acb1d9c6654d9249f44f2efb"
+  },
+  "README.md": {
+    "bytes": 5161,
+    "sha256": "c75070c1141baa31f4465d8e7a950a261dfd1ea88f4161213c427fad5b6bab26"
+  },
+  "resolve-node-red.js": {
+    "bytes": 900,
+    "sha256": "37155aeda0eaa1d490cbfa3a00158e6d669d7ef9c2a617784fd5392a6c9aedc6"
+  },
+  "RUN_PROJECT.cmd": {
+    "bytes": 1003,
+    "sha256": "1e6513aa487033f02c1108992b42caeac3f4ad2b291bb3b4b374fdab91ab710f"
+  },
+  "serve-monitor.js": {
+    "bytes": 961,
+    "sha256": "fbcb6d57c0d4335f1f190feb13dac42778dab32e335192ee4c1a8f476c680fe1"
+  },
+  "settings.js": {
+    "bytes": 278,
+    "sha256": "c9819f10830d3514af4fac8e95e351fc1e63ccdb6b5e56ebb204cc4537ef2f22"
+  },
+  "test_detector.js": {
+    "bytes": 1029,
+    "sha256": "224569592ab4ed71886b36ba1e3427f61d922996b5025a7896607a29922d5684"
+  },
+  "verify_extended.js": {
+    "bytes": 2534,
+    "sha256": "93a2942399238ecfc68b60043f792bff1949aa2f64fb4436990b4fd76214ce5f"
+  },
+  "diagrams/architecture-aitu.png": {
+    "bytes": 456274,
+    "sha256": "ae6eafcc199f311abfdf7d0e768adbe202dc7b0ba28b7f21ace55915f5fc5a0a"
+  },
+  "diagrams/CargoTwin_Architecture.drawio": {
+    "bytes": 4317,
+    "sha256": "dca7536a015e76fa0b19b95df36c42c7c1b4bcf0626e38eea6f04232c9e323e1"
+  },
+  "evidence/cargotwin-events.jsonl": {
+    "bytes": 35196,
+    "sha256": "6532e8c261e1214fcfc123874c75850cb0bb7613d3d0cc91ea743c20cc68d70f"
+  },
+  "evidence/runtime-injection-results.json": {
+    "bytes": 1729,
+    "sha256": "92c2b7428f15206ef9e363d5a10b8b741b29c0e24d4a7e56233f66a12c8dcb50"
+  },
+  "evidence/verified-records.json": {
+    "bytes": 3227,
+    "sha256": "e50621c54afae2e0092b84cd75623aca55efce952b6904b0c5f1570ae1a51283"
+  },
+  "monitor/app.js": {
+    "bytes": 2816,
+    "sha256": "03839b2dbe0278ac4728b2c9e1d1dfbcc20b918189d3ccfa119f2975a1d835a4"
+  },
+  "monitor/index.html": {
+    "bytes": 4945,
+    "sha256": "28f9475f7671bc305521f71694b7567dc1c81c9d474fd6d33b1bc0d99028acb3"
+  },
+  "monitor/records.json": {
+    "bytes": 3227,
+    "sha256": "e50621c54afae2e0092b84cd75623aca55efce952b6904b0c5f1570ae1a51283"
+  },
+  "monitor/style.css": {
+    "bytes": 3582,
+    "sha256": "22009fe69323b0c086c0ec064c045a8f9e0bfa1e3ca414a75d7e3586708a4198"
+  },
+  "reports/CargoTwin_Report_Criteria.docx": {
+    "bytes": 2417283,
+    "sha256": "6df0a62854e341e323d123dc4bddc5f1c4ddbc7a7923ad5cfebcfe218e71a74c"
+  },
+  "reports/CargoTwin_Report_Criteria.pdf": {
+    "bytes": 3124171,
+    "sha256": "edd84c3592eee1667c544005869ccbc2ca6582a2d819ad5f42c4aa6d440e00a0"
+  },
+  "reports/criteria-validation.json": {
+    "bytes": 1200,
+    "sha256": "ab7ec776723cefde5343604ba3536d8a2fbc61960e2db94a59afa6c3f43fefc6"
+  },
+  "wokwi/diagram.json": {
+    "bytes": 3088,
+    "sha256": "4c4ecc09bd874d90f2b924e78c6891789bb73f214b88ffd5ed987306677b9b4e"
+  },
+  "wokwi/libraries.txt": {
+    "bytes": 68,
+    "sha256": "a502a7a02bdd4836a059aacb71a4b5943351898b2577de06f08fd010ea379a2b"
+  },
+  "wokwi/sketch.ino": {
+    "bytes": 1950,
+    "sha256": "83d6d8af29fe8515aa0dde0dcc56c4a40ff469ddde71d7f790f0c818b6146800"
+  },
+  "evidence/annotated/dashboard-adaptive.png": {
+    "bytes": 230863,
+    "sha256": "90db450e9c83562301aeb5d047450b06b7787a66c2483ef9b1ad82f5536fdf57"
+  },
+  "evidence/annotated/dashboard-heat.png": {
+    "bytes": 235439,
+    "sha256": "917149c93dfe56f187a58df6b4429490743bee278e45daaa18fd0a8c0f4cdee3"
+  },
+  "evidence/annotated/dashboard-impact.png": {
+    "bytes": 247805,
+    "sha256": "e74f0c891ffa109d4378babb4520104b4d6233fcd345c2e2119fed0e248fb265"
+  },
+  "evidence/annotated/node-red-flow.png": {
+    "bytes": 467601,
+    "sha256": "0beaa0251e546c647ac76caca36b330b3e57e939ab76b941e951f1625f0d0b4e"
+  },
+  "evidence/annotated/wokwi-heat.png": {
+    "bytes": 401220,
+    "sha256": "6c005db930d72b441dff8cd8876c6c9a2beb9592256b6244c30b13b89a627879"
+  },
+  "evidence/annotated/wokwi-normal.png": {
+    "bytes": 400314,
+    "sha256": "d894341c312b2d9a2fc5aad4e2f017bf16498e43b10de382b877f4e39a60e103"
+  },
+  "evidence/clean/dashboard-adaptive.png": {
+    "bytes": 230863,
+    "sha256": "90db450e9c83562301aeb5d047450b06b7787a66c2483ef9b1ad82f5536fdf57"
+  },
+  "evidence/clean/dashboard-heat.png": {
+    "bytes": 235439,
+    "sha256": "917149c93dfe56f187a58df6b4429490743bee278e45daaa18fd0a8c0f4cdee3"
+  },
+  "evidence/clean/dashboard-impact.png": {
+    "bytes": 247805,
+    "sha256": "e74f0c891ffa109d4378babb4520104b4d6233fcd345c2e2119fed0e248fb265"
+  },
+  "evidence/clean/node-red-flow.png": {
+    "bytes": 467601,
+    "sha256": "0beaa0251e546c647ac76caca36b330b3e57e939ab76b941e951f1625f0d0b4e"
+  },
+  "evidence/clean/wokwi-heat.png": {
+    "bytes": 401220,
+    "sha256": "6c005db930d72b441dff8cd8876c6c9a2beb9592256b6244c30b13b89a627879"
+  },
+  "evidence/clean/wokwi-normal.png": {
+    "bytes": 400314,
+    "sha256": "d894341c312b2d9a2fc5aad4e2f017bf16498e43b10de382b877f4e39a60e103"
+  },
+  "monitor/evidence/dashboard-adaptive.png": {
+    "bytes": 89198,
+    "sha256": "2ca60c092ce9da869084c7b009cbcf20447133e8947fb21f5919926f8333ea6e"
+  },
+  "monitor/evidence/dashboard-heat.png": {
+    "bytes": 90088,
+    "sha256": "fc1ec5b53d7e651b3f4fbfdbc161f3141cde065843d35741c6dfe2ee3828a4ea"
+  },
+  "monitor/evidence/node-red-flow.png": {
+    "bytes": 167802,
+    "sha256": "ed16efa136fdf2ed4574054613519089cd96b00074f69683101bc6be0577b00e"
+  },
+  "monitor/evidence/wokwi-heat.png": {
+    "bytes": 127477,
+    "sha256": "06be5c97eb776e4446b1e85310b8754093a49f4d09b1f3e0f9b6fc42cc7654b0"
+  },
+  "monitor/evidence/wokwi-normal.png": {
+    "bytes": 124598,
+    "sha256": "a6a3f772a315153c26a0fd05c189ab54fd3ac651852b0c643e97a13abddb0308"
+  },
+  "monitor/vendor/MQTT-LICENSE.md": {
+    "bytes": 1271,
+    "sha256": "81b51ef8ac2a8ac8f111ed34ab1a32d63e7f4f7de586bd65f5510fb1ba3a89eb"
+  },
+  "monitor/vendor/mqtt.min.js": {
+    "bytes": 369231,
+    "sha256": "5d3ab711f330a8a436d6d9a6833d7d78831e40ce02db8186ac59852f52935312"
+  }
+}

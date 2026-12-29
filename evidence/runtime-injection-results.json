@@ -1,0 +1,63 @@
+[
+  {
+    "test_node": "test3",
+    "scope": "Node-RED manual injection, not a physical sensor test",
+    "result": {
+      "outer_g": 2,
+      "inner_g": 0.4,
+      "temperature": 23,
+      "humidity": 45,
+      "opened": true,
+      "source": "node_red_manual_test",
+      "attenuation_pct": 80,
+      "baseline_ratio": 0.20205660325806563,
+      "baseline_samples": 53,
+      "alarm": true,
+      "reasons": [
+        "Opening detected"
+      ],
+      "action": "Inspect cargo / verify conditions before continuing",
+      "received_at": "2026-12-11T05:17:15.075Z"
+    }
+  },
+  {
+    "test_node": "test4",
+    "scope": "Node-RED manual injection, not a physical sensor test",
+    "result": {
+      "outer_g": 2,
+      "inner_g": 0.4,
+      "temperature": 23,
+      "humidity": 90,
+      "opened": false,
+      "source": "node_red_manual_test",
+      "attenuation_pct": 80,
+      "baseline_ratio": 0.20205660325806563,
+      "baseline_samples": 53,
+      "alarm": true,
+      "reasons": [
+        "High humidity"
+      ],
+      "action": "Inspect cargo / verify conditions before continuing",
+      "received_at": "2026-12-11T05:17:15.386Z"
+    }
+  },
+  {
+    "test_node": "test0",
+    "scope": "Node-RED manual injection, not a physical sensor test",
+    "result": {
+      "outer_g": 2,
+      "inner_g": 0.4,
+      "temperature": 23,
+      "humidity": 45,
+      "opened": false,
+      "source": "node_red_manual_test",
+      "attenuation_pct": 80,
+      "baseline_ratio": 0.20185094293225908,
+      "baseline_samples": 54,
+      "alarm": false,
+      "reasons": [],
+      "action": "Continue monitoring",
+      "received_at": "2026-12-11T05:17:15.697Z"
+    }
+  }
+]

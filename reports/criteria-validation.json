@@ -1,0 +1,61 @@
+{
+  "narrative_words": 289,
+  "narrative_required_range": [
+    250,
+    350
+  ],
+  "rubric_weights": [
+    35,
+    25,
+    30,
+    10
+  ],
+  "rubric_weight_sum": 100,
+  "main_sections": 4,
+  "annotated_real_screenshots": 6,
+  "original_assignment_reviewed": true,
+  "public_dashboard_required_by_assignment": false,
+  "docx_layout_rendered": false,
+  "pdf_visually_reviewed": true,
+  "pdf_pages": 18,
+  "theme": {
+    "primary": "#123F32",
+    "accent": "#226449",
+    "tint": "#EDF4EF"
+  },
+  "decision_specification_added": true,
+  "docx_tables": 11,
+  "files": {
+    "CargoTwin_Report_Criteria.pdf": {
+      "bytes": 3124171,
+      "sha256": "edd84c3592eee1667c544005869ccbc2ca6582a2d819ad5f42c4aa6d440e00a0"
+    },
+    "CargoTwin_Report_Criteria.docx": {
+      "bytes": 2417283,
+      "sha256": "6df0a62854e341e323d123dc4bddc5f1c4ddbc7a7923ad5cfebcfe218e71a74c"
+    }
+  },
+  "pdf_pages_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "docx_structure_validated": true,
+  "drawio_xml_validated": true,
+  "local_checks_passed": 33
+}
